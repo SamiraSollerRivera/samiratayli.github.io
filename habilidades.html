@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habilidades | Samira</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Animación de las barras */
+    .progreso {
+      width: 0;
+      transition: width 2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== MENÚ DE NAVEGACIÓN ====== -->
+  <header>
+    <h1 class="logo">Samira</h1>
+    <nav>
+      <div class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul id="menu">
+        <li><a href="perfil.html">Perfil</a></li>
+        <li><a href="portafolio.html">Portafolio</a></li>
+        <li><a href="habilidades.html" class="active">Habilidades</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="admin.html">Administrador</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== SECCIÓN HABILIDADES ====== -->
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <p style="text-align: center; font-size: 1.1em;">
+      Estas son algunas de las habilidades que he desarrollado a lo largo de mi formación y práctica en desarrollo web:
+    </p>
+    
+    <div class="skills-container" id="skills-container">
+      <!-- Se insertan dinámicamente -->
+    </div>
+  </section>
+
+  <script>
+    // Lista de habilidades
+    const skills = [
+      { icon: "fab fa-html5", color: "#e34c26", name: "HTML", level: 95 },
+      { icon: "fab fa-css3-alt", color: "#264de4", name: "CSS", level: 90 },
+      { icon: "fab fa-js-square", color: "#f0db4f", name: "JavaScript", level: 50 },
+      { icon: "fas fa-paint-brush", color: "#a971f8", name: "Diseño Web", level: 85 },
+      { icon: "fas fa-video", color: "#ff5757", name: "Edición de Video", level: 70 },
+      { icon: "fas fa-database", color: "#006666", name: "Bases de Datos", level: 75 },
+      { icon: "fas fa-users-cog", color: "#444", name: "Trabajo en equipo", level: 90 }
+    ];
+
+    const skillsContainer = document.getElementById("skills-container");
+
+    // Crear dinámicamente cada habilidad
+    skills.forEach(skill => {
+      const skillDiv = document.createElement("div");
+      skillDiv.classList.add("skill");
+      skillDiv.innerHTML = `
+        <h3><i class="${skill.icon}" style="color: ${skill.color};"></i> ${skill.name}</h3>
+        <div class="barra">
+          <div class="progreso" data-level="${skill.level}">0%</div>
+        </div>
+      `;
+      skillsContainer.appendChild(skillDiv);
+    });
+
+    // Animación al cargar
+    window.addEventListener("load", () => {
+      const barras = document.querySelectorAll(".progreso");
+      barras.forEach(barra => {
+        const level = barra.getAttribute("data-level");
+        setTimeout(() => {
+          barra.style.width = level + "%";
+          barra.textContent = level + "%";
+        }, 300);
+      });
+    });
+
+    // Menú hamburguesa
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("activo");
+    });
+  </script>
+
+</body>
+</html>
